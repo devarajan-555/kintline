@@ -171,55 +171,6 @@ user. So Kintline is split in two:
 
 ---
 
-## Building
-
-Requirements: JDK 17+, Android SDK with platform 36. There are no third-party dependencies.
-
-```sh
-./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
-```
-
-### Release builds (Play Store)
-
-Signing keys stay **out of the repository**. `.gitignore` covers `keystore/`, `keystore.properties`
-and `*.jks`. Create your own upload key:
-
-```sh
-mkdir -p keystore
-keytool -genkeypair -keystore keystore/kintline-upload.jks -storetype PKCS12 \
-  -alias kintline-upload -keyalg RSA -keysize 4096 -validity 10950 \
-  -dname "CN=Your Name"
-```
-
-and a `keystore.properties` next to `settings.gradle.kts`:
-
-```properties
-releaseStoreFile=keystore/kintline-upload.jks
-releaseStorePassword=...
-releaseKeyAlias=kintline-upload
-releaseKeyPassword=...
-# optional, to sign debug builds with your own key too
-debugStoreFile=keystore/kintline-debug.jks
-debugStorePassword=...
-debugKeyAlias=kintline-debug
-debugKeyPassword=...
-```
-
-Then:
-
-```sh
-./gradlew assembleRelease bundleRelease
-# app/build/outputs/apk/release/app-release.apk
-# app/build/outputs/bundle/release/app-release.aab   ← upload this to Play
-```
-
-Use **Play App Signing**: Google keeps the app signing key, and your file is only the upload key.
-Back up `keystore/` and `keystore.properties` somewhere safe and private. Without
-`keystore.properties`, release builds come out unsigned.
-
-Store listing notes and policy declarations: [PLAY_STORE.md](PLAY_STORE.md).
-
----
 
 ## Troubleshooting
 
